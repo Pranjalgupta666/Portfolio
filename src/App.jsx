@@ -74,7 +74,7 @@ const TERMINAL_LINES = {
   skills:
     "Languages: Python, TypeScript, JavaScript, C++\nBackend: FastAPI, Django, Flask, SQLAlchemy\nFrontend: Next.js 14, React, Tailwind CSS\nAI/ML: Gemini API, ChromaDB, Sentence-Transformers, NumPy, Pandas\nData: SQLite, Git, GitHub, REST APIs",
   projects:
-    "StudyAI — full-stack local RAG pipeline, PDF Q&A, auto quiz generation.\nDistance Calc — Flask geolocation app with real-time map tracking.\nLedger  — turns your CSV data into AI-explained business insights, with all the number-crunching done locally so the AI never hallucinates.\nScroll down, both have full breakdowns below.",
+    "StudyAI — full-stack local RAG pipeline, PDF Q&A, auto quiz generation.\nDistance Calc — Flask geolocation app with real-time map tracking.\nLedger — AI business analytics dashboard with client-side statistics.\nIntervAI — AI mock interview and resume platform, no paid APIs.\nScroll down, all have full breakdowns below.",
   experience:
     "Freelance Python & AI/ML Developer (Jul 2025–Present)\nNSS Volunteer, Indrashil University (2024–2025)",
   education:
@@ -117,6 +117,13 @@ const pipelines = {
     { icon: Sparkles, label: "Gemini API", detail: "Structured summaries (not raw data) are passed to Gemini for an executive summary and grounded Q&A chat." },
     { icon: CheckCircle2, label: "Verified Dashboard", detail: "Recharts renders the results — every AI response stays consistent with the underlying computed data." },
   ],
+  IntervAI: [
+    { icon: MessageSquare, label: "Browser UI", detail: "HTML/CSS/JS pages with a fetch client that silently refreshes the access token in the background." },
+    { icon: Navigation, label: "FastAPI Backend", detail: "Routers, Pydantic validation and JWT security checks guard every request." },
+    { icon: CheckCircle2, label: "Token Gate", detail: "The token balance is checked and deducted before any AI action runs, and every transaction is logged." },
+    { icon: Sparkles, label: "AI Modules", detail: "Question bank and explainable scoring, a TF-IDF resume analyzer, a PDF generator, and an optional local Ollama model for smarter questions." },
+    { icon: Database, label: "SQLite Storage", detail: "Users, resumes, interviews and the token transaction log are stored in SQLite via SQLAlchemy." },
+  ],
 };
 
 const projects = [
@@ -152,6 +159,19 @@ const projects = [
       "Engineered a dynamic data-profiling engine in TypeScript that auto-detects column types (date, numeric, categorical) and generates time-series and category-based aggregations without a predefined schema.",
       "Integrated the Google Gemini API to power a natural-language executive summary generator and a grounded Q&A chat interface, keeping AI responses consistent with the underlying computed data.",
       "Designed a responsive, production-ready frontend using Next.js 15, TypeScript, and Tailwind CSS, with Recharts for data visualization and Framer Motion for interaction design; deployed on Vercel.",
+    ],
+  },
+  {
+    name: "IntervAI",
+    tag: "AI Mock Interview & Resume Platform · 2026",
+    summary: "A full-stack platform for AI chat and video mock interviews, resume generation and resume analysis, built with free, open-source tools only.",
+    stack: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "JWT", "bcrypt", "scikit-learn", "ReportLab", "JavaScript", "Web Speech API", "Ollama (optional)"],
+    points: [
+      "Built a FastAPI REST API (18 endpoints, 6 database tables) secured with bcrypt password hashing, a 15-minute JWT access token and a 7-day HTTP-only refresh cookie with logout revocation.",
+      "Designed a token (credit) system that checks the balance, deducts tokens and logs every transaction before any AI feature runs.",
+      "Implemented chat and video interviews with role-based questions and an explainable 0–10 scoring engine; video mode uses the browser camera and Web Speech API, and only the transcript is sent to the server.",
+      "Created an ATS-style resume analyzer using TF-IDF and cosine similarity (match score, matched and missing keywords) plus a PDF resume generator, with no paid AI API required.",
+      "Tested end to end in a real browser and through the API, including a duplicate signup, an empty token balance (HTTP 402), a wrong file type and refresh after logout; found and fixed a CORS block and a JSON column that was not saving.",
     ],
   },
 ];
@@ -497,7 +517,7 @@ export default function App() {
           </div>
           <div className="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8">
             <p className="pf-mono text-xs tracking-widest" style={{ color: "var(--amber)" }}>
-              2025 — Present
+              2024 — 2025
             </p>
             <div>
               <h3 className="pf-display text-xl font-semibold mb-1">NSS Volunteer</h3>
@@ -521,7 +541,7 @@ export default function App() {
       <Section id="education" index="05 — Foundation" title="Education & Certifications">
         <div className="pf-panel rounded-md p-6 mb-5">
           <h3 className="pf-display text-lg font-semibold mb-1">
-            Bachelor of Computer Applications (BCA)
+            Bachelor of Computer Applications (BCA) in Artificial Intelligence
           </h3>
           <p className="text-sm" style={{ color: "var(--teal)" }}>
             Indrashil University, Gujarat · Expected 2027
