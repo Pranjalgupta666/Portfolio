@@ -14,7 +14,6 @@ import {
   MessageSquare,
   MapPin,
   Navigation,
-  Map,
   Table2,
   BarChart3,
   CheckCircle2,
@@ -74,9 +73,9 @@ const TERMINAL_LINES = {
   skills:
     "Languages: Python, TypeScript, JavaScript, C++\nBackend: FastAPI, Django, Flask, SQLAlchemy\nFrontend: Next.js 14, React, Tailwind CSS\nAI/ML: Gemini API, ChromaDB, Sentence-Transformers, NumPy, Pandas\nData: SQLite, Git, GitHub, REST APIs",
   projects:
-    "StudyAI — full-stack local RAG pipeline, PDF Q&A, auto quiz generation.\nDistance Calc — Flask geolocation app with real-time map tracking.\nLedger — AI business analytics dashboard with client-side statistics.\nIntervAI — AI mock interview and resume platform, no paid APIs.\nScroll down, all have full breakdowns below.",
+    "StudyAI — full-stack local RAG pipeline, PDF Q&A, auto quiz generation.\nSmart Bus Stop Display System — live bus GPS over MQTT to LED matrix panels (IoT + full-stack).\nLedger — AI business analytics dashboard with client-side statistics.\nIntervAI — AI mock interview and resume platform, no paid APIs.\nScroll down, all have full breakdowns below.",
   experience:
-    "Freelance Python & AI/ML Developer (Jul 2025–Present)\nNSS Volunteer, Indrashil University (2024–2025)",
+    "Freelance Python & AI/ML Developer (Jul 2025–Present)\nPosition Holder, Psychology Cell, Indrashil University\nNSS Volunteer, Indrashil University (2024–2025)",
   education:
     "BCA in Artificial Intelligence, Indrashil University, Gujarat (Expected 2027)",
   contact:
@@ -93,6 +92,11 @@ const skillGroups = [
     items: ["Gemini API", "ChromaDB", "Sentence-Transformers", "NumPy", "Pandas", "Supervised/Unsupervised ML"],
   },
   { key: "data", label: "Databases & Tools", items: ["SQLite", "Git", "GitHub", "RESTful APIs"] },
+  {
+    key: "embedded",
+    label: "Embedded & Hardware",
+    items: ["Arduino", "Raspberry Pi (GPIO, WiFi)", "NVIDIA Jetson Nano", "ESP32", "LED Matrix Displays", "MQTT", "C++"],
+  },
 ];
 
 const pipelines = {
@@ -103,12 +107,12 @@ const pipelines = {
     { icon: Sparkles, label: "Gemini 1.5 Flash", detail: "Retrieved chunks are passed to Gemini to ground the answer — no hallucination." },
     { icon: MessageSquare, label: "Page-Referenced Answer", detail: "Response returns with the exact page it came from, plus quizzes & summaries." },
   ],
-  "Distance Calc": [
-    { icon: MapPin, label: "Input Coordinates", detail: "User enters two locations (latitude/longitude) into the Flask frontend." },
-    { icon: Navigation, label: "Flask Backend", detail: "Coordinates are sent to the Flask server for processing." },
-    { icon: Table2, label: "Geolocation API", detail: "External Geolocation and map-rendering APIs resolve and validate location data." },
-    { icon: BarChart3, label: "Distance Calculation", detail: "Backend computes the geographical distance between the two coordinate pairs." },
-    { icon: Map, label: "Real-Time Map View", detail: "Result is rendered back to the frontend with a live visual map and tracking." },
+  "Smart Bus Stop": [
+    { icon: MapPin, label: "Live Bus GPS", detail: "The Next.js/TypeScript web app tracks live GPS data for buses." },
+    { icon: Navigation, label: "FastAPI Backend", detail: "The server handles message routing and publishes updates using paho-mqtt." },
+    { icon: MessageSquare, label: "MQTT Topics", detail: "Data is published over MQTT using retained per-room topics, so a display gets the latest state as soon as it connects." },
+    { icon: Terminal, label: "Pi / ESP32", detail: "A Raspberry Pi (over its WiFi module) and ESP32 microcontrollers running C++ firmware (Arduino framework, HUB75 I2S DMA driver) handle panel rendering." },
+    { icon: Table2, label: "LED Matrix Display", detail: "Multiple small P10 panels combined into one large display show the buses arriving near each bus station." },
   ],
   Ledger: [
     { icon: FileText, label: "CSV Upload", detail: "User uploads a raw CSV dataset — no predefined schema required." },
@@ -139,14 +143,14 @@ const projects = [
     ],
   },
   {
-    name: "Distance Calc",
-    tag: "Location-Based Web Application · 2025",
-    summary: "A Flask app calculating geographical distance between coordinates in real time.",
-    stack: ["Flask", "Geolocation API", "Map Rendering"],
+    name: "Smart Bus Stop Display System",
+    tag: "IoT + Full-Stack",
+    summary: "A real-time IoT display system that tracks live bus GPS data and shows arriving buses on LED matrix panels at each bus station.",
+    stack: ["FastAPI", "paho-mqtt", "Next.js", "TypeScript", "MQTT", "Raspberry Pi", "ESP32", "C++", "HUB75 I2S DMA", "P10 LED Panels"],
     points: [
-      "Calculated distance between coordinates using latitude/longitude via Flask.",
-      "Integrated external map rendering and Geolocation APIs for real-time visual tracking.",
-      "Handled seamless backend-to-frontend data processing.",
+      "Built a real-time IoT display system: a FastAPI backend (paho-mqtt) and Next.js/TypeScript web app track live bus GPS data and publish it over MQTT using retained per-room topics.",
+      "Drove multiple small LED matrix panels, combined into one large display, from a Raspberry Pi over its WiFi module and from ESP32 microcontrollers running C++ firmware (Arduino framework, HUB75 I2S DMA driver) on P10 panels.",
+      "Designed the display to show the buses arriving near each bus station, with the server handling message routing and the microcontrollers handling panel rendering.",
     ],
   },
   {
@@ -511,6 +515,33 @@ export default function App() {
                 <li className="flex gap-3">
                   <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--rule)" }} />
                   Applied supervised and unsupervised learning to build real-world automated solutions.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8">
+            <p className="pf-mono text-xs tracking-widest" style={{ color: "var(--amber)" }}>
+              Present
+            </p>
+            <div>
+              <h3 className="pf-display text-xl font-semibold mb-1">Position Holder, Psychology Cell</h3>
+              <p className="text-sm mb-3" style={{ color: "var(--teal)" }}>Indrashil University</p>
+              <ul className="space-y-2 text-[15px]" style={{ color: "var(--ink-soft)" }}>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--rule)" }} />
+                  Hold a leadership position in the college Psychology Cell, organizing and coordinating its activities.
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--rule)" }} />
+                  Plan and run cell events and initiatives, handling scheduling, logistics, and communication with members.
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--rule)" }} />
+                  Work with fellow members to keep activities running smoothly and delivered on time.
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--rule)" }} />
+                  Represent the cell and communicate with students to encourage participation in its programs.
                 </li>
               </ul>
             </div>
